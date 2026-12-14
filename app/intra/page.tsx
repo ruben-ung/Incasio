@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import "../landing.css";
 import "./intra.css";
-import { TicketStock } from "@/components/ticket";
 import { Icon } from "@/components/icon";
 import { startCloud, startDemo, startLocal, update, useMode } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
@@ -56,14 +55,15 @@ export default function Intra() {
   return (
     <>
       <header className="topbar">
-        <Link href="/" className="wordmark" aria-label="Incasio, acasă">incasio<b>.</b></Link>
-        <Link href="/" className="btn btn-quiet btn-sm"><Icon name="inapoi" /> Înapoi</Link>
+        <div className="wrap topbar-in">
+          <Link href="/" className="wordmark" aria-label="Incasio, acasă"><span className="mark" aria-hidden="true" />incasio</Link>
+          <Link href="/" className="btn btn-quiet btn-sm"><Icon name="inapoi" size={18} /> Înapoi</Link>
+        </div>
       </header>
       <main className="intra wrap">
-        <div className="intra-ticket">
-          <TicketStock className="ticket-stock" id="intra" bandY={0.3} />
-          <p className="serial"><span>BILET DE INTRARE</span><span className="serial-ron">GRATUIT</span></p>
-          <h1 className="intra-title">{asAccountant ? "Panoul de contabil" : "Hai să începem."}</h1>
+        <div className="intra-card card">
+          <h1 className="intra-title">{asAccountant ? "Panoul de contabil" : "Hai să începem"}</h1>
+          <p className="muted" style={{ marginBottom: 8 }}>Alege cum vrei să încerci Incasio. Poți schimba oricând.</p>
 
           {mode && (
             <button className="choice choice-main" onClick={go}>

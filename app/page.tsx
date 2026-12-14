@@ -1,172 +1,172 @@
 import Link from "next/link";
 import "./landing.css";
-import { HeroTicket } from "@/components/hero-ticket";
 import { Reveal } from "@/components/reveal";
-import { TicketStock } from "@/components/ticket";
 import { Icon } from "@/components/icon";
+import { StepsTimeline, type TimelineStep } from "@/components/steps-timeline";
+
+const heroSteps: TimelineStep[] = [
+  { channel: "email", label: "E-mail", when: "cu 3 zile înainte", state: "sent" },
+  { channel: "email", label: "E-mail", when: "la 3 zile", state: "sent" },
+  { channel: "sms", label: "SMS", when: "la 10 zile", state: "sent" },
+  { channel: "whatsapp", label: "WhatsApp", when: "la 20 de zile", state: "next", note: "Programat" },
+  { channel: "email", label: "Somație de plată", when: "la 30 de zile", state: "todo" },
+];
+
+const features = [
+  ["Import din e-Factura", "XML sau arhiva ZIP din SPV, ori un CSV din programul tău de facturare."],
+  ["Date de la ANAF după CUI", "Scrii CUI-ul clientului, restul se completează singur."],
+  ["Facturare simplă", "Facturi cu TVA 21%, 11% sau 0%, ciorne, duplicare, PDF."],
+  ["Plăți parțiale", "Reminderele cer doar restul. La plata integrală se opresc."],
+  ["Somație cu dobândă", "Somația de plată tipăribilă, cu dobânda legală penalizatoare calculată."],
+  ["Extras de cont", "Toate facturile neplătite ale unui client, într-un PDF."],
+  ["Panou pentru contabili", "Toate firmele tale, ordonate după cât au de recuperat."],
+  ["Merge pe telefon", "Se instalează pe ecranul principal, ca o aplicație."],
+];
 
 const faq = [
-  {
-    q: "Trebuie să renunț la programul meu de facturare?",
-    a: "Nu. Poți încărca XML-urile din e-Factura, indiferent cu ce program le emiți (SmartBill, Oblio, FGO sau altul), ori poți scrie facturi simple direct în Incasio. Conectarea directă la SPV-ul ANAF e în lucru.",
-  },
-  {
-    q: "Clienții mei vor ști că scrie un program?",
-    a: "Mesajele pleacă în numele firmei tale, de pe e-mailul și telefonul tău, cu textele tale. Tu alegi tonul fiecărei trepte și vezi fiecare mesaj înainte să-l trimiți.",
-  },
-  {
-    q: "Ce se întâmplă când clientul plătește?",
-    a: "Înregistrezi plata cu un tap (integral sau parțial) și reminderele pentru factura aceea se opresc imediat. Clientul nu mai primește nimic.",
-  },
-  {
-    q: "Pot trimite o somație de plată din aplicație?",
-    a: "Da. Ultima treaptă e o somație, pe care o poți și tipări sau salva ca PDF, cu dobânda legală penalizatoare calculată. Dacă nici atunci nu plătește, urmează ordonanța de plată sau un partener de recuperare.",
-  },
-  {
-    q: "Unde sunt ținute datele?",
-    a: "În modul demo, doar în browserul tău. Cu cont, într-o bază de date în care fiecare firmă își vede numai datele ei.",
-  },
+  ["Trebuie să renunț la programul meu de facturare?", "Nu. Încarci XML-urile din e-Factura, indiferent cu ce program le emiți (SmartBill, Oblio, FGO sau altul), ori scrii facturi simple direct în Incasio. Conectarea directă la SPV-ul ANAF e în lucru."],
+  ["Clienții mei vor ști că scrie un program?", "Mesajele pleacă în numele firmei tale, de pe e-mailul și telefonul tău, cu textele tale. Vezi fiecare mesaj înainte să-l trimiți."],
+  ["Ce se întâmplă când clientul plătește?", "Înregistrezi plata cu un tap, integral sau parțial, și reminderele pentru factura aceea se opresc imediat."],
+  ["Pot trimite o somație de plată?", "Da. Ultima treaptă e o somație, pe care o poți și tipări sau salva ca PDF, cu dobânda legală penalizatoare calculată."],
+  ["Unde sunt ținute datele?", "În modul demo, doar în browserul tău. Cu cont, într-o bază de date în care fiecare firmă își vede numai datele ei."],
 ];
 
 export default function Home() {
   return (
     <>
       <header className="topbar">
-        <Link href="/" className="wordmark" aria-label="Incasio, acasă">incasio<b>.</b></Link>
-        <nav aria-label="Principal">
-          <a href="#cum" className="btn btn-quiet btn-sm hide-sm">Cum funcționează</a>
-          <a href="#preturi" className="btn btn-quiet btn-sm hide-sm">Prețuri</a>
-          <Link href="/intra" className="btn btn-sm">Intră</Link>
-        </nav>
+        <div className="wrap topbar-in">
+          <Link href="/" className="wordmark" aria-label="Incasio, acasă"><span className="mark" aria-hidden="true" />incasio</Link>
+          <nav aria-label="Principal">
+            <a href="#cum" className="navlink">Cum funcționează</a>
+            <a href="#preturi" className="navlink">Prețuri</a>
+            <a href="#intrebari" className="navlink">Întrebări</a>
+            <Link href="/intra" className="btn btn-sm">Intră</Link>
+          </nav>
+        </div>
       </header>
 
       <main>
-        <HeroTicket />
+        <section className="hero wrap" aria-labelledby="hero-t">
+          <div className="hero-card card" aria-label="Exemplu: o factură restantă și treptele ei de reminder (date fictive)">
+            <div className="hc-head"><span>Factură restantă</span><span>În întârziere · 14 zile</span></div>
+            <div className="hc-inv">
+              <span className="hc-name">Factura AN-0241 · Termocom Instal SRL</span>
+              <span className="hc-amount"><b>12.480 lei</b><span className="tag tag-late">Depășită de 14 zile</span></span>
+            </div>
+            <StepsTimeline steps={heroSteps} className="hero-tl" />
+            <p className="hc-foot"><Icon name="check" size={16} /> Reminderele se opresc automat când clientul plătește.</p>
+          </div>
+
+          <div className="hero-copy">
+            <h1 id="hero-t" className="hero-title">Facturile tale, plătite la timp.</h1>
+            <p className="hero-sub">Reminderele pleacă la timp și se opresc când clientul plătește.</p>
+            <div className="hero-actions">
+              <Link href="/intra" className="btn btn-primary btn-lg hero-cta">Pornește gratuit <Icon name="sageata" size={18} /></Link>
+              <a href="#cum" className="link">Vezi cum funcționează <Icon name="sageata" size={16} /></a>
+            </div>
+            <p className="hero-fine">Fără card de credit. Demo pe loc, fără cont.</p>
+          </div>
+        </section>
 
         <section id="cum" className="sec wrap" aria-labelledby="cum-t">
           <div className="sec-head" data-reveal>
-            <h2 id="cum-t" className="h1">Nu mai suni tu. Nu mai uiți nimic.</h2>
-            <p>
-              Aproape o factură din trei între firme se plătește târziu sau deloc. Nu pentru că oamenii sunt rău-intenționați, ci pentru că nimeni nu le amintește la timp.
-              <br /><cite>Sursa: EOS, sondajul European Payment Practices.</cite>
-            </p>
+            <h2 id="cum-t" className="h2">Cum funcționează</h2>
+            <p>Aproape o factură din trei între firme se plătește târziu sau deloc. Cel mai des, pentru că nimeni nu le amintește la timp. <cite>Sursa: EOS, European Payment Practices.</cite></p>
           </div>
-          <ol className="steps-rows">
-            <li data-reveal>
-              <span className="n" aria-hidden="true">1</span>
-              <h3>Aduci facturile</h3>
-              <p>Încarci XML-urile din e-Factura, un fișier CSV sau scrii factura direct în Incasio. Clientul se completează singur după CUI.</p>
-              <div className="tags"><span className="tag">e-Factura XML</span><span className="tag">CSV</span><span className="tag">Manual</span></div>
-            </li>
-            <li data-reveal>
-              <span className="n" aria-hidden="true">2</span>
-              <h3>Alegi treptele</h3>
-              <p>Cinci trepte gata scrise, de la „vă reamintim cu drag” la somație. Schimbi zilele, canalul și textul cum vrei.</p>
-              <div className="tags"><span className="tag">E-mail</span><span className="tag">SMS</span><span className="tag">WhatsApp</span></div>
-            </li>
-            <li data-reveal>
-              <span className="n" aria-hidden="true">3</span>
-              <h3>Incasio îți spune pe cine să anunți</h3>
-              <p>În fiecare zi vezi exact ce reminder e de trimis și către cine. Un tap și pleacă, cu mesajul deja completat cu suma, scadența și IBAN-ul.</p>
-              <div className="tags"><span className="tag">Coada zilei</span><span className="tag">Istoric</span></div>
-            </li>
-            <li data-reveal>
-              <span className="n" aria-hidden="true">4</span>
-              <h3>Plata oprește tot</h3>
-              <p>Marchezi factura plătită și reminderele ei se opresc. În panou vezi cât mai ai de încasat și de cât timp.</p>
-              <div className="tags"><span className="tag tag-paid">Achitat</span><span className="tag">Plăți parțiale</span></div>
-            </li>
+          <ol className="how">
+            <li data-reveal><span className="how-n">1</span><div><h3 className="h3">Aduci facturile</h3><p>Încarci XML-urile din e-Factura sau un CSV, ori scrii factura direct în Incasio.</p></div></li>
+            <li data-reveal><span className="how-n">2</span><div><h3 className="h3">Alegi treptele</h3><p>Cinci trepte gata scrise, de la „vă reamintim” la somație. Schimbi zilele, canalul și textul.</p></div></li>
+            <li data-reveal><span className="how-n">3</span><div><h3 className="h3">Trimiți cu un tap</h3><p>În fiecare zi vezi ce reminder e de trimis. Mesajul vine completat cu suma, scadența și IBAN-ul.</p></div></li>
+            <li data-reveal><span className="how-n">4</span><div><h3 className="h3">Plata oprește tot</h3><p>Marchezi factura plătită și reminderele ei se opresc. În panou vezi cât mai ai de încasat.</p></div></li>
           </ol>
         </section>
 
-        <section className="sec wrap" aria-labelledby="msg-t">
-          <div className="sec-head" data-reveal>
-            <h2 id="msg-t" className="h1">Politicos la început. Ferm când trebuie.</h2>
-            <p>Așa arată trei din cele cinci trepte, cu textele care vin implicit. Firma ta rămâne amabilă; partea incomodă o face Incasio.</p>
-          </div>
-          <div className="msgs">
-            <article className="msg-letter" data-reveal>
-              <div className="from"><span>De la: Atelier Nord SRL</span><span>3 zile după scadență</span></div>
-              <h3>Factura AN-0241 a depășit scadența</h3>
-              <p>Bună ziua, dl. Pop!</p>
-              <p>Factura AN-0241 (12.480,00 lei) a ajuns la scadență pe 01.12 și nu am primit încă plata. Poate s-a pierdut printre e-mailuri: o găsiți atașată.</p>
-              <p>Mulțumim,<br />Atelier Nord SRL</p>
-            </article>
-            <div className="msg-phone" data-reveal>
-              <span className="who"><Icon name="sms" /> SMS · la 10 zile</span>
-              <p className="bubble">Atelier Nord SRL: factura AN-0241 de 12.480,00 lei este restantă de 10 zile. Vă rugăm să efectuați plata în IBAN RO49 BTRL… Mulțumim!<time>09:00</time></p>
+        <section className="sec sec-alt" aria-labelledby="msg-t">
+          <div className="wrap msg-grid">
+            <div className="sec-head" data-reveal>
+              <h2 id="msg-t" className="h2">Politicos la început. Ferm când trebuie.</h2>
+              <p>Mesajele pleacă în numele firmei tale. Tonul crește treptat, ca să nu strici relația cu un client bun.</p>
             </div>
-            <div className="msg-phone" data-reveal>
-              <span className="who"><Icon name="whatsapp" /> WhatsApp · la 20 de zile</span>
-              <p className="bubble wa">Bună ziua, dl. Pop. Factura AN-0241 (12.480,00 lei) este restantă de 20 de zile. Ne puteți spune când efectuați plata? Mulțumim, Atelier Nord SRL<time>09:00</time></p>
-              <p className="msg-caption">Exemple cu date fictive.</p>
+            <div className="msgs" data-reveal aria-label="Exemple de mesaje, date fictive">
+              <article className="msg card">
+                <div className="msg-top"><span><Icon name="email" size={18} /> E-mail</span><span className="tag">Ziua 3</span></div>
+                <p className="msg-from">Atelier Nord SRL</p>
+                <p className="msg-subj">Factura AN-0241 a depășit scadența</p>
+                <p className="msg-text">Bună ziua, dl. Pop! Factura AN-0241 (12.480,00 lei) a ajuns la scadență și nu am primit încă plata. Poate s-a pierdut printre e-mailuri: o găsiți atașată.</p>
+              </article>
+              <article className="msg card">
+                <div className="msg-top"><span><Icon name="sms" size={18} /> SMS</span><span className="tag">Ziua 10</span></div>
+                <p className="bubble">Atelier Nord SRL: factura AN-0241 de 12.480,00 lei este restantă de 10 zile. Vă rugăm să efectuați plata. Mulțumim!</p>
+              </article>
+              <article className="msg card">
+                <div className="msg-top"><span><Icon name="whatsapp" size={18} /> WhatsApp</span><span className="tag">Ziua 20</span></div>
+                <p className="bubble bubble-wa">Bună ziua, dl. Pop. Factura AN-0241 (12.480,00 lei) este restantă de 20 de zile. Ne puteți spune când efectuați plata?</p>
+              </article>
             </div>
           </div>
         </section>
 
-        <section className="sec wrap acct" aria-labelledby="acct-t">
-          <div className="sec-head" data-reveal>
-            <h2 id="acct-t" className="h1">Ești contabil? Vezi toate firmele într-un singur loc.</h2>
-            <p>Panoul de contabil e gratuit. Vezi la care dintre clienții tăi s-au blocat banii și îi ajuți să-i recupereze. Pentru fiecare firmă adusă primești un comision din abonament.</p>
-            <div><Link href="/intra?rol=contabil" className="btn">Deschide panoul de contabil <Icon name="sageata" /></Link></div>
-          </div>
-          <ul className="fan" data-reveal aria-label="Exemplu de panou de contabil, date fictive">
-            {[
-              { n: "Atelier Nord SRL", a: "43.481 lei", m: "7 facturi restante · cea mai veche de 90 de zile", p: 5, t: "Somație" },
-              { n: "Verde Logistic SRL", a: "14.701 lei", m: "2 facturi restante", p: 2, t: "În trepte" },
-              { n: "Brutăria Someș SRL", a: "0 lei", m: "Toate plătite", p: 0, t: "La zi" },
-            ].map((x, i) => (
-              <li key={x.n} className="fan-ticket" style={{ "--i": i } as React.CSSProperties}>
-                <TicketStock className="ticket-stock" id={`fan${i}`} bandY={0.3 + i * 0.1} />
-                <span className="fan-serial">BILET · {x.n.toUpperCase()}</span>
-                <span className="fan-amount">{x.a}</span>
-                <span className="fan-meta">{x.m}</span>
-                <span className="fan-foot">
-                  <span className="punches" aria-hidden="true">{[0, 1, 2, 3, 4].map((k) => <i key={k} className={k < x.p ? "on" : ""} />)}</span>
-                  <span className={x.p === 0 ? "tag tag-paid" : x.p > 3 ? "tag tag-late" : "tag"}>{x.t}</span>
-                </span>
-              </li>
+        <section className="sec wrap" aria-labelledby="feat-t">
+          <div className="sec-head" data-reveal><h2 id="feat-t" className="h2">Tot ce-ți trebuie ca să încasezi</h2></div>
+          <ul className="features" data-reveal>
+            {features.map(([t, d]) => (
+              <li key={t}><Icon name="check" size={20} /><div><b>{t}</b><p>{d}</p></div></li>
             ))}
           </ul>
         </section>
 
+        <section className="sec sec-alt" aria-labelledby="acct-t">
+          <div className="wrap acct">
+            <div className="sec-head" data-reveal>
+              <h2 id="acct-t" className="h2">Ești contabil? Vezi toate firmele într-un singur loc.</h2>
+              <p>Panoul de contabil e gratuit. Vezi la care dintre clienții tăi s-au blocat banii. Pentru fiecare firmă adusă primești un comision din abonament.</p>
+              <div><Link href="/intra?rol=contabil" className="btn">Deschide panoul de contabil <Icon name="sageata" size={18} /></Link></div>
+            </div>
+            <div className="card acct-table" data-reveal aria-label="Exemplu de panou de contabil, date fictive">
+              <div className="at-head"><span>Firmă</span><span>Restanțe</span></div>
+              <div className="at-row"><span><b>Atelier Nord SRL</b><small>7 facturi · cea mai veche de 90 de zile</small></span><span className="at-r"><b>43.481 lei</b><span className="tag tag-bad">Somație</span></span></div>
+              <div className="at-row"><span><b>Verde Logistic SRL</b><small>2 facturi restante</small></span><span className="at-r"><b>14.701 lei</b><span className="tag tag-late">În trepte</span></span></div>
+              <div className="at-row"><span><b>Brutăria Someș SRL</b><small>Toate plătite</small></span><span className="at-r"><b>0 lei</b><span className="tag tag-paid">La zi</span></span></div>
+            </div>
+          </div>
+        </section>
+
         <section id="preturi" className="sec wrap" aria-labelledby="pret-t">
           <div className="sec-head" data-reveal>
-            <h2 id="pret-t" className="h1">Plătești după câte facturi trimiți.</h2>
-            <p>Încerci gratuit, fără card. Abonamentul începe doar când ești convins.</p>
+            <h2 id="pret-t" className="h2">Prețuri simple</h2>
+            <p>Încerci gratuit, fără card. Plătești după câte facturi urmărești.</p>
           </div>
-          <div className="fares" data-reveal>
-            <div className="fare"><h3>Mic</h3><span className="price">49 <small>lei/lună</small></span><p>Până la 50 de facturi pe lună. Toate treptele și canalele.</p></div>
-            <div className="fare hot"><h3>Firmă</h3><span className="price">99 <small>lei/lună</small></span><p>Până la 300 de facturi pe lună, mai mulți utilizatori, export pentru contabil.</p></div>
-            <div className="fare"><h3>Mare</h3><span className="price">149 <small>lei/lună</small></span><p>Facturi nelimitate și mai multe firme în același cont.</p></div>
+          <div className="plans" data-reveal>
+            <div className="plan card"><h3 className="h3">Mic</h3><p className="price"><b>49</b> lei/lună</p><p className="muted">Până la 50 de facturi pe lună.</p><ul><li>Toate treptele și canalele</li><li>Import e-Factura</li><li>Somații și extrase</li></ul><Link href="/intra" className="btn btn-block">Începe gratuit</Link></div>
+            <div className="plan card plan-hot"><span className="tag tag-info plan-badge">Recomandat</span><h3 className="h3">Firmă</h3><p className="price"><b>99</b> lei/lună</p><p className="muted">Până la 300 de facturi pe lună.</p><ul><li>Tot din Mic</li><li>Export CSV pentru contabil</li><li>Backup oricând</li></ul><Link href="/intra" className="btn btn-primary btn-block">Începe gratuit</Link></div>
+            <div className="plan card"><h3 className="h3">Mare</h3><p className="price"><b>149</b> lei/lună</p><p className="muted">Facturi nelimitate.</p><ul><li>Tot din Firmă</li><li>Mai multe firme într-un cont</li><li>Panou cu toate firmele</li></ul><Link href="/intra" className="btn btn-block">Începe gratuit</Link></div>
           </div>
           <p className="fine">Prețuri de lansare, fără TVA. Panoul de contabil e gratuit.</p>
         </section>
 
-        <section className="sec wrap faq" aria-labelledby="faq-t">
-          <div className="sec-head" data-reveal><h2 id="faq-t" className="h1">Întrebări puse des</h2></div>
-          <div data-reveal>
-            {faq.map((f) => (
-              <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
-            ))}
+        <section id="intrebari" className="sec wrap faq" aria-labelledby="faq-t">
+          <div className="sec-head" data-reveal><h2 id="faq-t" className="h2">Întrebări frecvente</h2></div>
+          <div className="faq-list" data-reveal>
+            {faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </section>
 
         <section className="wrap" aria-labelledby="close-t">
-          <div className="close-ticket" data-reveal>
-            <TicketStock className="ticket-stock" id="close" bandY={0.55} />
-            <h2 id="close-t">Primul bilet e gratuit.</h2>
-            <div className="actions">
-              <Link href="/intra" className="btn btn-primary">Pornește gratuit</Link>
-              <Link href="/intra?demo=1" className="btn">Vezi demo-ul</Link>
+          <div className="cta-band" data-reveal>
+            <h2 id="close-t" className="h2">Încearcă Incasio pe facturile tale.</h2>
+            <p>Pornești în două minute. Fără card, fără contract.</p>
+            <div className="cta-actions">
+              <Link href="/intra" className="btn btn-lg cta-white">Pornește gratuit</Link>
+              <Link href="/intra?demo=1" className="btn btn-lg cta-ghost">Vezi demo-ul</Link>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="wrap footer">
-        <span>© 2026 Incasio</span>
-        <span>Făcut în România, pentru firmele care vor să fie plătite la timp.</span>
+        <span className="wordmark small-mark"><span className="mark" aria-hidden="true" />incasio</span>
+        <span>© 2026 Incasio. Făcut în România.</span>
       </footer>
       <Reveal />
     </>

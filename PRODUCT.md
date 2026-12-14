@@ -37,6 +37,7 @@ Romanian B2B: invoices with CUI, due dates (scadență), e-Factura obligation, s
 
 ## Brand Commitments
 Name: **Incasio** (domain incasio.ro free on 2026-11-27, not yet registered).
+Visual direction (user decision, 2026-12-14): **the category standard, played straight** — the clean SaaS look of Stripe, Linear, Chaser and SmartBill/Oblio, executed at their craft level. White ground, near-black ink, solid blue accent (no gradients). No ticket/stamp metaphor anywhere. The user chooses design directions personally; present options, never pick for them.
 
 ## Evidence on Hand
 No customers, testimonials, logos, or measured results yet. Research stats (≈29% of B2B invoices paid late, EOS) may be cited with source. Never invent reviews, customer counts, or results.

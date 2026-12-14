@@ -1,0 +1,15 @@
+.timeline { list-style: none; padding: 0; position: relative; }
+.tl-step { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 9px 0; }
+.tl-step:not(:last-child)::before { content: ""; position: absolute; left: 10.5px; top: 31px; bottom: -9px; width: 1px; background: var(--line-2); }
+.tl-sent:not(:last-child)::before { background: var(--accent); }
+.tl-dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; border: 1.5px solid var(--line-2); background: var(--surface); color: #fff; }
+.tl-sent .tl-dot { background: var(--accent); border-color: var(--accent); }
+.tl-next .tl-dot { border-color: var(--accent); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 11px var(--accent); }
+.tl-body { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tl-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; }
+.tl-label svg { color: var(--ink-3); }
+.tl-when { color: var(--ink-3); font-weight: 400; }
+.tl-state { font-size: 16px; color: var(--ink-3); }
+.tl-sent .tl-state { color: var(--ok); }
+.tl-next .tl-state { color: var(--accent-text); font-weight: 550; }
+.tl-todo .tl-label { color: var(--ink-2); }

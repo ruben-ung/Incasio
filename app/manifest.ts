@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Remindere automate pentru facturile neplătite.",
     start_url: "/app",
     display: "standalone",
-    background_color: "#e9ede6",
-    theme_color: "#e9ede6",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     lang: "ro",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

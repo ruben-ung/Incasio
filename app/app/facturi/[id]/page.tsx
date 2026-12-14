@@ -9,7 +9,7 @@ import { update } from "@/lib/store";
 import { useActive } from "@/lib/use";
 import type { Invoice } from "@/lib/types";
 import { Icon } from "@/components/icon";
-import { Overprint, PunchCell, TicketStock } from "@/components/ticket";
+import { StepsTimeline } from "@/components/steps-timeline";
 import { InvoiceTag, Sheet, toast, useConfirm } from "@/components/ui";
 import { SendSheet } from "@/components/send-sheet";
 
@@ -44,37 +44,33 @@ export default function FacturaDetaliu() {
     <div className="rise">
       <Link href="/app/facturi" className="back"><Icon name="inapoi" size={18} /> Facturi</Link>
 
-      <article className="detail-ticket" aria-labelledby="inv-t">
-        <TicketStock className="ticket-stock" id="det" bandY={0.35} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", zIndex: -1 }} />
-        <p className="serial" style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, fontStretch: "70%", letterSpacing: ".06em", borderBottom: "1px solid var(--ink)", paddingBottom: 8 }}>
-          <span id="inv-t">FACTURA {inv.series}-{inv.number}</span><InvoiceTag inv={inv} today={today} />
-        </p>
-        <div className="top">
-          <div>
-            <p className="muted">{client?.name ?? "Fără client"}</p>
-            <div className="big" style={{ color: st === "platita" ? "var(--accent)" : undefined }}>{money(st === "platita" ? t.gross : t.balance)}</div>
-            <p className="muted small">
-              {st === "platita" ? `Plătită integral${lastPay ? ` pe ${dateRo(lastPay.date)}` : ""}` :
-                st === "restanta" ? `Restantă de ${plural(daysOverdue(inv, today), "zi", "zile")} · scadentă ${dateRo(inv.dueDate)}` :
-                  `Scadentă pe ${dateRo(inv.dueDate)}`}
-              {t.paid > 0 && st !== "platita" && ` · încasat ${money(t.paid)} din ${money(t.gross)}`}
-            </p>
-          </div>
+      <article className="inv-card card" aria-labelledby="inv-t">
+        <div className="inv-top"><b id="inv-t">Factura {inv.series}-{inv.number}</b><InvoiceTag inv={inv} today={today} /></div>
+        <div>
+          <p className="muted">{client?.name ?? "Fără client"}</p>
+          <div className={`inv-amount ${st === "platita" ? "inv-paid" : ""}`}>{money(st === "platita" ? t.gross : t.balance)}</div>
+          <p className="muted small" style={{ marginTop: 6 }}>
+            {st === "platita" ? `Plătită integral${lastPay ? ` pe ${dateRo(lastPay.date)}` : ""}` :
+              st === "restanta" ? `Restantă de ${plural(daysOverdue(inv, today), "zi", "zile")} · scadentă ${dateRo(inv.dueDate)}` :
+                `Scadentă pe ${dateRo(inv.dueDate)}`}
+            {t.paid > 0 && st !== "platita" && ` · încasat ${money(t.paid)} din ${money(t.gross)}`}
+          </p>
         </div>
-        {inv.status === "issued" && (
-          <div className="punch-row" aria-label={`${sent.size} din ${steps.length} remindere trimise`}>
-            {steps.map((s, i) => <PunchCell key={s.id} n={i + 1} punched={sent.has(s.id)} size={44} />)}
-          </div>
+        {inv.status === "issued" && st !== "platita" && (
+          <StepsTimeline steps={steps.map((s, i) => ({
+            channel: s.channel,
+            label: s.tone === "somatie" ? "Somație de plată" : channelLabel[s.channel],
+            when: s.offsetDays < 0 ? `cu ${-s.offsetDays} zile înainte` : `la ${plural(s.offsetDays, "zi", "zile")}`,
+            state: sent.has(s.id) ? "sent" : next && s.id === next.id && !inv.remindersPaused && !client?.paused ? "next" : "todo",
+            note: sent.has(s.id) ? `Trimis ${dateRo(invLogs.find((l) => l.stepId === s.id)!.sentAt.slice(0, 10))}` : next && s.id === next.id ? `Urmează` : i > 0 ? "Dacă nu se plătește" : undefined,
+          }))} />
         )}
-        {open && (
-          <p className="small">
-            {inv.remindersPaused ? <b>Reminderele sunt oprite pentru factura asta.</b> :
-              client?.paused ? <b>Reminderele sunt oprite pentru acest client.</b> :
-                next ? <>Următorul: <b>{toneLabel[next.tone]}</b> pe {channelLabel[next.channel]}, {next.offsetDays < 0 ? `cu ${-next.offsetDays} zile înainte de scadență` : `la ${plural(next.offsetDays, "zi", "zile")} după scadență`}</> :
-                  <b>Toate treptele au fost trimise. Urmează ordonanța de plată sau recuperarea.</b>}
+        {open && (inv.remindersPaused || client?.paused || !next) && (
+          <p className="inv-note"><Icon name={next ? "pauza" : "somatie"} size={18} />
+            {inv.remindersPaused ? "Reminderele sunt oprite pentru factura asta." : client?.paused ? "Reminderele sunt oprite pentru acest client." : "Toate treptele au fost trimise. Urmează ordonanța de plată sau recuperarea."}
           </p>
         )}
-        {st === "platita" && <Overprint className="overprint" date={lastPay ? dateRo(lastPay.date) : undefined} />}
+        {st === "platita" && <p className="inv-note ok"><Icon name="check" size={18} /> Încasată. Reminderele s-au oprit.</p>}
       </article>
 
       <div className="actions-grid">
@@ -102,7 +98,7 @@ export default function FacturaDetaliu() {
 
       <section className="section" aria-labelledby="pr-t">
         <div className="section-head"><h2 id="pr-t">Detalii</h2></div>
-        <dl className="kv">
+        <dl className="kv card">
           <dt>Emisă</dt><dd>{dateRo(inv.issueDate)}</dd>
           <dt>Scadență</dt><dd>{dateRo(inv.dueDate)}</dd>
           <dt>Fără TVA</dt><dd>{money(t.net)}</dd>

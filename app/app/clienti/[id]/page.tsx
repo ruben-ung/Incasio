@@ -38,7 +38,7 @@ export default function ClientDetaliu() {
         </div>
       </div>
 
-      <dl className="kv" style={{ borderTop: "1px solid var(--ink)", paddingTop: 12 }}>
+      <dl className="kv card">
         <dt>De încasat</dt><dd className="amount" style={{ fontSize: 24 }}>{money(owed)}</dd>
         <dt>Din care restant</dt><dd>{money(lateSum)}</dd>
         <dt>Plătește în medie</dt><dd>{avgDays === null ? "Încă nu știm" : `la ${avgDays} zile de la emitere`}</dd>

@@ -1,6 +1,6 @@
-// Authored icon set: 24px grid, 1.75 stroke, square caps, drawn to match the ticket world (punches, perforations).
+// Authored icon set: 24px grid, 1.75 stroke, round caps.
 const paths: Record<string, React.ReactNode> = {
-  panou: <><path d="M3 4h18v16H3z" /><path d="M3 10h18" strokeDasharray="2 2" /><circle cx="7.5" cy="15" r="1.6" /><path d="M12 15h6" /></>,
+  panou: <><rect x="3.5" y="3.5" width="7" height="8" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="5" rx="1.5" /><rect x="13.5" y="11.5" width="7" height="9" rx="1.5" /><rect x="3.5" y="14.5" width="7" height="6" rx="1.5" /></>,
   facturi: <><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6M9 16h3" /></>,
   clienti: <><circle cx="9" cy="8" r="3.2" /><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5" /><path d="M16 5.5a3 3 0 0 1 0 5.5M18.5 14.5c1.4.8 2.3 2.6 2.5 5.5" /></>,
   remindere: <><path d="M4 6h16v13H4z" /><path d="M4 6l8 7 8-7" /><circle cx="19" cy="5" r="2.6" fill="currentColor" stroke="none" /></>,
@@ -36,7 +36,7 @@ export function Icon({ name, size = 22, className }: { name: IconName; size?: nu
   return (
     <svg
       width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
-      strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" className={className}
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}
     >
       {paths[name]}
     </svg>

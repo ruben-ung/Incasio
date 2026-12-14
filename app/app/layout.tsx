@@ -27,7 +27,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="shell">
       <aside className="rail no-print" aria-label="Navigare">
-        <Link href="/" className="wordmark">incasio<b>.</b></Link>
+        <Link href="/" className="wordmark"><span className="mark" aria-hidden="true" />incasio</Link>
         <nav className="rail-nav">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="rail-link" aria-current={isActive(n.href) ? "page" : undefined}>
@@ -41,7 +41,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
       <div className="main">
         <header className="appbar no-print">
-          <Link href="/" className="wordmark appbar-mark">incasio<b>.</b></Link>
+          <Link href="/" className="wordmark"><span className="mark" aria-hidden="true" />incasio</Link>
           {ws.firms.length > 1 ? (
             <label className="firm-switch">
               <span className="sr-only">Firma activă</span>
@@ -77,6 +77,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (hydrated && !ws) router.replace("/intra");
   }, [hydrated, ws, router]);
-  if (!ws) return <div className="boot" aria-busy="true"><span className="wordmark">incasio<b>.</b></span></div>;
+  if (!ws) return <div className="boot" aria-busy="true"><span className="wordmark"><span className="mark" aria-hidden="true" />incasio</span></div>;
   return <Shell>{children}</Shell>;
 }

@@ -5,7 +5,6 @@ import { dateRo, money, moneyShort, plural } from "@/lib/format";
 import { channelLabel } from "@/lib/reminders";
 import { useActive } from "@/lib/use";
 import { Icon } from "@/components/icon";
-import { TicketStock } from "@/components/ticket";
 import { Punches } from "@/components/ui";
 
 export default function Panou() {
@@ -16,11 +15,11 @@ export default function Panou() {
   const lateSum = late.reduce((s, i) => s + totals(i).balance, 0);
   const ag = aging(invoices, today);
   const buckets = [
-    { k: "În termen", v: ag.current, c: "var(--rule-soft)" },
-    { k: "1–30 zile", v: ag.d30, c: "#b9a9b3" },
-    { k: "31–60", v: ag.d60, c: "#c77aa2" },
-    { k: "61–90", v: ag.d90, c: "#c8448a" },
-    { k: "90+", v: ag.over90, c: "var(--accent)" },
+    { k: "În termen", v: ag.current, c: "#c7d2fe" },
+    { k: "1–30 zile", v: ag.d30, c: "#7f9bff" },
+    { k: "31–60", v: ag.d60, c: "#4a6fff" },
+    { k: "61–90", v: ag.d90, c: "#2453ff" },
+    { k: "90+", v: ag.over90, c: "#13308f" },
   ];
   // Money expected soon: open invoices whose due date falls in the next 7 / 30 days.
   const soon = (days: number) => open.filter((i) => { const d = daysBetween(today, i.dueDate); return d >= 0 && d <= days; });
@@ -48,10 +47,8 @@ export default function Panou() {
 
   return (
     <div className="rise">
-      <section className="owed" aria-labelledby="owed-t">
-        <TicketStock className="ticket-stock" id="owed" bandY={0.3} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", zIndex: -1 }} />
-        <p className="serial"><span>DE ÎNCASAT · {firm.name.toUpperCase()}</span><span>{dateRo(today)}</span></p>
-        <h1 id="owed-t" className="sr-only">Panou</h1>
+      <section className="owed card" aria-labelledby="owed-t">
+        <h1 id="owed-t" className="owed-label"><span>De încasat · {firm.name}</span><span>{dateRo(today)}</span></h1>
         <div className="owed-amount">{moneyShort(owed)}</div>
         <div className="owed-sub">
           <span><b>{moneyShort(lateSum)}</b> restanți</span>
@@ -62,7 +59,7 @@ export default function Panou() {
           {buckets.map((b) => owed > 0 && b.v > 0 && <i key={b.k} style={{ width: `${(b.v / owed) * 100}%`, background: b.c }} />)}
         </div>
         <div className="aging">
-          {buckets.map((b) => <div key={b.k}><span>{b.k}</span><b>{moneyShort(b.v)}</b></div>)}
+          {buckets.map((b) => <div key={b.k}><span><i style={{ background: b.c }} />{b.k}</span><b>{moneyShort(b.v)}</b></div>)}
         </div>
       </section>
 
@@ -97,7 +94,7 @@ export default function Panou() {
 
       <section className="section" aria-labelledby="urm-t">
         <div className="section-head"><h2 id="urm-t">Urmează să încasezi</h2></div>
-        <dl className="forecast">
+        <dl className="forecast card">
           <div><dt>În 7 zile</dt><dd className="amount">{moneyShort(next7.reduce((s, i) => s + totals(i).balance, 0))}</dd><dd className="muted small">{plural(next7.length, "factură", "facturi")}</dd></div>
           <div><dt>În 30 de zile</dt><dd className="amount">{moneyShort(next30.reduce((s, i) => s + totals(i).balance, 0))}</dd><dd className="muted small">{plural(next30.length, "factură", "facturi")}</dd></div>
           <div><dt>Restant acum</dt><dd className="amount" style={{ color: "var(--warn)" }}>{moneyShort(lateSum)}</dd><dd className="muted small">{plural(late.length, "factură", "facturi")}</dd></div>
@@ -132,7 +129,7 @@ export default function Panou() {
               <li key={p.id}>
                 <Link href={`/app/facturi/${i.id}`} className="row">
                   <span className="row-title">{clientById.get(i.clientId)?.name}</span>
-                  <span className="amount" style={{ color: "var(--accent)" }}>+{money(p.amount)}</span>
+                  <span className="amount" style={{ color: "var(--ok)" }}>+{money(p.amount)}</span>
                   <span className="row-meta">{dateRo(p.date)} · {i.series}-{i.number}</span>
                 </Link>
               </li>
