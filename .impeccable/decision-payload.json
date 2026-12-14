@@ -1,0 +1,233 @@
+{
+  "title": "Incasio: alege lumea vizuală",
+  "question": "Direcția trasă la sorți e „Biletul compostat”. O păstrezi, alegi o alternativă sau tragi din nou? (Schițe în cod: cota gratuită de imagini s-a terminat azi.)",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Biletul compostat",
+      "kicker": "THE ROLL",
+      "lineage": "Bilete de tramvai/autobuz românești și compostorul portocaliu",
+      "thesis": "Fiecare factură e un bilet; fiecare reminder îi dă o perforare, plata îl validează.",
+      "palette": [
+        "#E7ECE4",
+        "#141613",
+        "#E5007D",
+        "#B9C2B6"
+      ],
+      "materials": [
+        "carton de bilet cu grilă tipărită 1–9",
+        "perforări rotunde de compostor",
+        "serie numerotată tipărită cu cerneală"
+      ],
+      "viewport": "Un bilet uriaș, cât ecranul: suma restantă scrisă mare, grila de perforare 1–5 (zilele/treptele de reminder) și butonul „Pornește gratuit” tipărit ca rubrica de validare.",
+      "risk": "Dacă grila de perforare e decor și nu chiar starea facturii, devine nostalgie fără rost.",
+      "raised": [
+        {
+          "from": "brand-identity-canon-brodovitch-bazaar-spread",
+          "raise": "Pagina merge în perechi: factura în stânga, răspunsul clientului în dreapta, cu o cusătură fixă între ele."
+        },
+        {
+          "from": "kinetic-sculpture-automata-tensegrity-breathing-column",
+          "raise": "Fiecare sumă restantă e legată vizibil de următorul pas trimis automat."
+        },
+        {
+          "from": "light-shadow-caustics-indoor-weather-sun",
+          "raise": "O singură cerneală (magenta) are voie să coloreze; tot restul e carton și negru."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Ștampila ACHITAT",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Facturierul cu indigo și ștampila rotundă a firmei",
+      "thesis": "Produsul există ca să pună ștampila ACHITAT pe fiecare factură.",
+      "palette": [
+        "#F1F1EC",
+        "#16161A",
+        "#2B3FA0",
+        "#9AA0B8"
+      ],
+      "materials": [
+        "foaie de facturier cu perforare",
+        "copie pe indigo albastru",
+        "cerneală de ștampilă cu margini neregulate"
+      ],
+      "viewport": "Un teanc de facturi în carnet; cea de sus primește ștampila ACHITAT când derulezi.",
+      "risk": "Cea mai familiară alegere: e prima imagine la care se gândește oricine pentru facturi.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-segment",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-seven-segment-alarm-clock",
+      "label": "Panoul de afișaj cu segmente",
+      "verdict": "competitive",
+      "lineage": "Totemul de prețuri de la benzinărie, tabela de scor",
+      "thesis": "Zilele de întârziere și suma restantă, afișate ca la benzinărie: cifre care nu se pot ignora.",
+      "palette": [
+        "#ECEBE6",
+        "#131313",
+        "#FF8A00",
+        "#3A3A36"
+      ],
+      "materials": [
+        "panouri negre mate cu cifre LED",
+        "segmente stinse vizibile",
+        "sol deschis, calm"
+      ],
+      "viewport": "Un totem cu sumele: „DE ÎNCASAT 48.250 LEI”, „ZILE ÎNTÂRZIERE 37”, cifrele scăzând pe măsură ce plătesc clienții.",
+      "case": "Câștigă la claritate (cifrele spun totul), pierde la identificare: patronii nu se văd într-o benzinărie.",
+      "risk": "Poate părea jucărie dacă cifrele animate devin efect, nu stare.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock-hero.webp",
+      "html": ".impeccable/mocks/decision/challenger-segment.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-bazaar",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-brodovitch-bazaar-spread",
+      "label": "Revista Brodovitch",
+      "verdict": "declined",
+      "lineage": "Harper's Bazaar, anii '50",
+      "thesis": "Pagini duble elegante, foto și titlu în dans.",
+      "palette": [
+        "#F6F3EE",
+        "#2A2A2A",
+        "#C8102E"
+      ],
+      "materials": [
+        "hârtie lucioasă",
+        "Didot"
+      ],
+      "viewport": "O pagină dublă cu titlu Didot curbat.",
+      "case": "Patronii și contabilii nu se regăsesc în luxul de modă.",
+      "risk": "Pare revistă de modă, nu instrument de bani.",
+      "kept": "Ritmul în perechi: factura și răspunsul, despărțite de o cusătură.",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-brodovitch-bazaar-spread-hero.webp"
+    },
+    {
+      "id": "challenger-tensegrity",
+      "kind": "challenger",
+      "catalogId": "kinetic-sculpture-automata-tensegrity-breathing-column",
+      "label": "Coloana tensegrity",
+      "verdict": "declined",
+      "lineage": "Sculptură cinetică",
+      "thesis": "Forțe opuse care țin o structură în echilibru.",
+      "palette": [
+        "#D9D6D0",
+        "#151515",
+        "#D22B2B"
+      ],
+      "materials": [
+        "tije de carbon",
+        "cordon roșu"
+      ],
+      "viewport": "O coloană care respiră.",
+      "case": "Abstract: nu spune nimic despre facturi.",
+      "risk": "Inginerie decorativă.",
+      "kept": "Fiecare sumă trasă de următoarea acțiune.",
+      "hero": "https://impeccable.style/worlds/cards/kinetic-sculpture-automata-tensegrity-breathing-column-hero.webp"
+    },
+    {
+      "id": "challenger-sun",
+      "kind": "challenger",
+      "catalogId": "light-shadow-caustics-indoor-weather-sun",
+      "label": "Soarele din sală",
+      "verdict": "declined",
+      "lineage": "Instalație de lumină",
+      "thesis": "Ceață chihlimbarie, un singur soare.",
+      "palette": [
+        "#E3A23B",
+        "#1A1208"
+      ],
+      "materials": [
+        "ceață",
+        "oglindă"
+      ],
+      "viewport": "Un orizont lung cu siluete.",
+      "case": "Atmosferă fără produs.",
+      "risk": "Nu se citește ca software.",
+      "kept": "O singură culoare cu voie să coloreze.",
+      "hero": "https://impeccable.style/worlds/cards/light-shadow-caustics-indoor-weather-sun-hero.webp"
+    },
+    {
+      "id": "challenger-pulp",
+      "kind": "challenger",
+      "catalogId": "posters-covers-sleeves-pulp-rack",
+      "label": "Raftul cu romane pulp",
+      "verdict": "declined",
+      "lineage": "Coperți pulp americane",
+      "thesis": "Coperți pictate care promit dezastru.",
+      "palette": [
+        "#13234A",
+        "#F2C200",
+        "#C8102E",
+        "#EFE6D2"
+      ],
+      "materials": [
+        "pictură",
+        "hârtie ieftină"
+      ],
+      "viewport": "Un raft care se rotește.",
+      "case": "Ton de amenințare: contrar principiului „firma rămâne politicoasă”.",
+      "risk": "Sună a recuperatori agresivi.",
+      "kept": "Ierarhie fixă în trei trepte (cârlig, titlu, consecință), folosită pentru treptele de reminder."
+    },
+    {
+      "id": "challenger-shader",
+      "kind": "challenger",
+      "catalogId": "webgl-shader-portal",
+      "label": "Portal WebGL",
+      "verdict": "declined",
+      "lineage": "Site-uri de studio experiențial",
+      "thesis": "Shader pe tot ecranul, text subțire deasupra.",
+      "palette": [
+        "#0B0B14",
+        "#FF5A1F"
+      ],
+      "materials": [
+        "shader",
+        "grain"
+      ],
+      "viewport": "Un cuvânt uriaș peste pixeli vii.",
+      "case": "Greu pe telefoane vechi, nu spune ce face produsul.",
+      "risk": "Lent pe mobil.",
+      "kept": "Un singur cuvânt uriaș în primul ecran."
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code"
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Standardul categoriei",
+    "thesis": "Ce livrează orice SaaS de facturare, făcut impecabil.",
+    "palette": [
+      "#FFFFFF",
+      "#111827",
+      "#2563EB"
+    ],
+    "materials": [
+      "grilă curată",
+      "capturi de ecran ale produsului"
+    ],
+    "viewport": "Titlu, subtitlu, buton, captură de dashboard în dreapta.",
+    "risk": "Nu se deosebește de SmartBill sau Blamix.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "htmlFrame": "390x844"
+  },
+  "steer": true
+}

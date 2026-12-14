@@ -1,0 +1,21 @@
+.intra { display: grid; place-items: center; padding-block: 16px 48px; min-height: calc(100svh - 60px); }
+.intra-ticket { position: relative; isolation: isolate; overflow: hidden; border-radius: 6px; width: 100%; max-width: 560px; padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 18px 40px -24px rgba(18, 20, 17, 0.35); }
+.intra-title { font-size: clamp(48px, 12vw, 80px); font-weight: 900; font-stretch: 72%; line-height: 0.88; margin: 8px 0 10px; }
+.choice { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; text-align: left; padding: 16px; min-height: 72px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent); border: 1px solid var(--ink); border-radius: var(--radius); cursor: pointer;
+  transition: background 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.choice span { display: grid; gap: 2px; }
+.choice svg { flex: none; }
+.intra-ticket .serial { display: flex; justify-content: space-between; font-weight: 700; font-stretch: 70%; letter-spacing: 0.06em; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.choice b { font-size: 20px; font-stretch: 90%; }
+.choice small { font-size: 16px; color: var(--ink-2); }
+.choice:hover { background: var(--ink); color: var(--paper); }
+.choice:hover small { color: var(--rule-soft); }
+.choice:active { transform: scale(0.985); }
+.choice-main { border: 2px dashed var(--accent); color: var(--accent); }
+.choice-main small { color: var(--ink-2); }
+.choice-main:hover { background: var(--accent); color: var(--accent-ink); border-style: solid; }
+.cloud { display: grid; gap: 10px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.sent, .note { padding-top: 14px; border-top: 1px solid var(--ink); color: var(--ink-2); }
+.sent b { color: var(--accent); }
