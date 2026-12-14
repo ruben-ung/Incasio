@@ -1,9 +1,6 @@
 /* ---------- App shell (category standard) ---------- */
 .boot { min-height: 100dvh; display: grid; place-items: center; }
 .boot .wordmark { animation: rise 400ms var(--ease-out) both; }
-.wordmark { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 21px; letter-spacing: -0.04em; text-decoration: none; }
-.mark { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); position: relative; flex: none; }
-.mark::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 
 .shell { min-height: 100dvh; background: var(--bg-2); }
 .rail { display: none; }
@@ -197,3 +194,20 @@
 .forecast dd { margin: 0; }
 .forecast .amount { font-size: clamp(20px, 5vw, 26px); }
 @media (max-width: 520px) { .forecast > div { padding: 12px 10px; } }
+
+.cui-row { display: grid; gap: 8px; }
+@media (min-width: 560px) { .cui-row { grid-template-columns: 1fr auto; } }
+
+/* Documents on phones */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 560px) {
+  .doc { padding: 20px 16px; border-radius: 10px; }
+  .doc .parties { grid-template-columns: 1fr; }
+  .doc table { min-width: 560px; }
+  .doc-bar { flex-wrap: wrap; }
+}
+
+/* Two-line list rows: name + amount, then meta + status */
+.row2 { grid-template-columns: 1fr; row-gap: 4px; }
+.row2 .l { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 0; }
+.row2 .r2 { display: inline-flex; align-items: center; gap: 8px; flex: none; }

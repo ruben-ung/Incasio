@@ -51,7 +51,7 @@ export function ClientForm({ firmId, initial, onSaved }: { firmId: string; initi
     <form onSubmit={save} className="stack" noValidate>
       <div className="field">
         <span>CUI</span>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="cui-row">
           <input className="input" inputMode="numeric" placeholder="ex. 14399840" value={c.cui} onChange={(e) => set("cui", e.target.value)} aria-label="CUI" />
           <button type="button" className="btn" onClick={fill} disabled={busy}>{busy ? "Caut…" : "Completează de la ANAF"}</button>
         </div>

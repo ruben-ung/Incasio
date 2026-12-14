@@ -57,12 +57,12 @@ export default function FacturaDetaliu() {
           </p>
         </div>
         {inv.status === "issued" && st !== "platita" && (
-          <StepsTimeline steps={steps.map((s, i) => ({
+          <StepsTimeline steps={steps.map((s) => ({
             channel: s.channel,
-            label: s.tone === "somatie" ? "Somație de plată" : channelLabel[s.channel],
-            when: s.offsetDays < 0 ? `cu ${-s.offsetDays} zile înainte` : `la ${plural(s.offsetDays, "zi", "zile")}`,
+            label: s.tone === "somatie" ? "Somație" : channelLabel[s.channel],
+            when: s.offsetDays < 0 ? `−${-s.offsetDays} zile` : plural(s.offsetDays, "zi", "zile"),
             state: sent.has(s.id) ? "sent" : next && s.id === next.id && !inv.remindersPaused && !client?.paused ? "next" : "todo",
-            note: sent.has(s.id) ? `Trimis ${dateRo(invLogs.find((l) => l.stepId === s.id)!.sentAt.slice(0, 10))}` : next && s.id === next.id ? `Urmează` : i > 0 ? "Dacă nu se plătește" : undefined,
+            note: sent.has(s.id) ? dateRo(invLogs.find((l) => l.stepId === s.id)!.sentAt.slice(0, 10)).slice(0, 5) : next && s.id === next.id ? "Urmează" : undefined,
           }))} />
         )}
         {open && (inv.remindersPaused || client?.paused || !next) && (

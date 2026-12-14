@@ -67,20 +67,19 @@ export default function Facturi() {
               const st = invoiceState(i, today);
               return (
                 <li key={i.id}>
-                  <Link href={`/app/facturi/${i.id}`} className="row inv-row">
-                    <span>
+                  <Link href={`/app/facturi/${i.id}`} className="row row2">
+                    <span className="l">
                       <span className="row-title">{clientById.get(i.clientId)?.name ?? "Fără client"}</span>
-                      <span className="row-meta" style={{ display: "block" }}>
-                        {i.series}-{i.number} · emisă {dateRo(i.issueDate)}
-                        {st === "restanta" ? ` · ${plural(daysOverdue(i, today), "zi", "zile")} întârziere` : ` · scadență ${dateRo(i.dueDate)}`}
-                      </span>
-                    </span>
-                    <span className="r">
                       <span className="amount">{money(st === "platita" ? totals(i).gross : totals(i).balance)}</span>
-                      <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                        {(st === "restanta" || st === "in-termen" || st === "partiala") && <Punches firm={firm} inv={i} logs={logs} />}
-                        <InvoiceTag inv={i} today={today} />
-                      </span>
+                    </span>
+                    <span className="l">
+                    <span className="row-meta">
+                      {i.series}-{i.number} · {st === "restanta" ? `${plural(daysOverdue(i, today), "zi", "zile")} întârziere` : `scadență ${dateRo(i.dueDate)}`}
+                    </span>
+                    <span className="r2">
+                      {(st === "restanta" || st === "in-termen" || st === "partiala") && <Punches firm={firm} inv={i} logs={logs} />}
+                      <InvoiceTag inv={i} today={today} />
+                    </span>
                     </span>
                   </Link>
                 </li>

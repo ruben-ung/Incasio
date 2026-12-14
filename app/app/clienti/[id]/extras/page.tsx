@@ -31,7 +31,7 @@ export default function Extras() {
           <p style={{ marginTop: 24 }}>Nu există facturi neachitate. Vă mulțumim!</p>
         ) : (
           <>
-            <table>
+            <div className="table-wrap"><table>
               <thead><tr><th>Factura</th><th>Emisă</th><th>Scadența</th><th className="n">Total</th><th className="n">Achitat</th><th className="n">Rest</th><th className="n">Zile întârziere</th></tr></thead>
               <tbody>
                 {open.map((i) => {
@@ -44,7 +44,7 @@ export default function Extras() {
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
             <div className="sum"><b>Total de plată: {money(sum)}</b>{firm.iban && <span>IBAN {firm.iban}{firm.bank ? ` · ${firm.bank}` : ""}</span>}</div>
           </>
         )}

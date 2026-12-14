@@ -1,15 +1,16 @@
 import Link from "next/link";
 import "./landing.css";
-import { Reveal } from "@/components/reveal";
+import { LandingMotion } from "@/components/landing-motion";
+import { Logo } from "@/components/logo";
 import { Icon } from "@/components/icon";
 import { StepsTimeline, type TimelineStep } from "@/components/steps-timeline";
 
 const heroSteps: TimelineStep[] = [
-  { channel: "email", label: "E-mail", when: "cu 3 zile înainte", state: "sent" },
-  { channel: "email", label: "E-mail", when: "la 3 zile", state: "sent" },
-  { channel: "sms", label: "SMS", when: "la 10 zile", state: "sent" },
-  { channel: "whatsapp", label: "WhatsApp", when: "la 20 de zile", state: "next", note: "Programat" },
-  { channel: "email", label: "Somație de plată", when: "la 30 de zile", state: "todo" },
+  { channel: "email", label: "E-mail", when: "−3 zile", state: "sent" },
+  { channel: "email", label: "E-mail", when: "3 zile", state: "sent" },
+  { channel: "sms", label: "SMS", when: "10 zile", state: "sent" },
+  { channel: "whatsapp", label: "WhatsApp", when: "20 zile", state: "next", note: "Programat" },
+  { channel: "email", label: "Somație", when: "30 zile", state: "todo" },
 ];
 
 const features = [
@@ -36,7 +37,7 @@ export default function Home() {
     <>
       <header className="topbar">
         <div className="wrap topbar-in">
-          <Link href="/" className="wordmark" aria-label="Incasio, acasă"><span className="mark" aria-hidden="true" />incasio</Link>
+          <Link href="/" aria-label="Incasio, acasă" className="logo-link"><Logo /></Link>
           <nav aria-label="Principal">
             <a href="#cum" className="navlink">Cum funcționează</a>
             <a href="#preturi" className="navlink">Prețuri</a>
@@ -51,7 +52,7 @@ export default function Home() {
           <div className="hero-card card" aria-label="Exemplu: o factură restantă și treptele ei de reminder (date fictive)">
             <div className="hc-head"><span>Factură restantă</span><span>În întârziere · 14 zile</span></div>
             <div className="hc-inv">
-              <span className="hc-name">Factura AN-0241 · Termocom Instal SRL</span>
+              <span className="hc-name">AN-0241 · Termocom Instal SRL</span>
               <span className="hc-amount"><b>12.480 lei</b><span className="tag tag-late">Depășită de 14 zile</span></span>
             </div>
             <StepsTimeline steps={heroSteps} className="hero-tl" />
@@ -74,12 +75,15 @@ export default function Home() {
             <h2 id="cum-t" className="h2">Cum funcționează</h2>
             <p>Aproape o factură din trei între firme se plătește târziu sau deloc. Cel mai des, pentru că nimeni nu le amintește la timp. <cite>Sursa: EOS, European Payment Practices.</cite></p>
           </div>
+          <div className="how-wrap">
+          <span className="how-rail" aria-hidden="true"><span className="how-rail-fill" /></span>
           <ol className="how">
             <li data-reveal><span className="how-n">1</span><div><h3 className="h3">Aduci facturile</h3><p>Încarci XML-urile din e-Factura sau un CSV, ori scrii factura direct în Incasio.</p></div></li>
             <li data-reveal><span className="how-n">2</span><div><h3 className="h3">Alegi treptele</h3><p>Cinci trepte gata scrise, de la „vă reamintim” la somație. Schimbi zilele, canalul și textul.</p></div></li>
             <li data-reveal><span className="how-n">3</span><div><h3 className="h3">Trimiți cu un tap</h3><p>În fiecare zi vezi ce reminder e de trimis. Mesajul vine completat cu suma, scadența și IBAN-ul.</p></div></li>
             <li data-reveal><span className="how-n">4</span><div><h3 className="h3">Plata oprește tot</h3><p>Marchezi factura plătită și reminderele ei se opresc. În panou vezi cât mai ai de încasat.</p></div></li>
           </ol>
+          </div>
         </section>
 
         <section className="sec sec-alt" aria-labelledby="msg-t">
@@ -88,7 +92,7 @@ export default function Home() {
               <h2 id="msg-t" className="h2">Politicos la început. Ferm când trebuie.</h2>
               <p>Mesajele pleacă în numele firmei tale. Tonul crește treptat, ca să nu strici relația cu un client bun.</p>
             </div>
-            <div className="msgs" data-reveal aria-label="Exemple de mesaje, date fictive">
+            <div className="msgs" aria-label="Exemple de mesaje, date fictive">
               <article className="msg card">
                 <div className="msg-top"><span><Icon name="email" size={18} /> E-mail</span><span className="tag">Ziua 3</span></div>
                 <p className="msg-from">Atelier Nord SRL</p>
@@ -125,8 +129,8 @@ export default function Home() {
             </div>
             <div className="card acct-table" data-reveal aria-label="Exemplu de panou de contabil, date fictive">
               <div className="at-head"><span>Firmă</span><span>Restanțe</span></div>
-              <div className="at-row"><span><b>Atelier Nord SRL</b><small>7 facturi · cea mai veche de 90 de zile</small></span><span className="at-r"><b>43.481 lei</b><span className="tag tag-bad">Somație</span></span></div>
-              <div className="at-row"><span><b>Verde Logistic SRL</b><small>2 facturi restante</small></span><span className="at-r"><b>14.701 lei</b><span className="tag tag-late">În trepte</span></span></div>
+              <div className="at-row"><span><b>Atelier Nord SRL</b><small>7 facturi · cea mai veche de 90 de zile</small></span><span className="at-r"><b data-count="43481">43.481 lei</b><span className="tag tag-bad">Somație</span></span></div>
+              <div className="at-row"><span><b>Verde Logistic SRL</b><small>2 facturi restante</small></span><span className="at-r"><b data-count="14701">14.701 lei</b><span className="tag tag-late">În trepte</span></span></div>
               <div className="at-row"><span><b>Brutăria Someș SRL</b><small>Toate plătite</small></span><span className="at-r"><b>0 lei</b><span className="tag tag-paid">La zi</span></span></div>
             </div>
           </div>
@@ -137,7 +141,7 @@ export default function Home() {
             <h2 id="pret-t" className="h2">Prețuri simple</h2>
             <p>Încerci gratuit, fără card. Plătești după câte facturi urmărești.</p>
           </div>
-          <div className="plans" data-reveal>
+          <div className="plans">
             <div className="plan card"><h3 className="h3">Mic</h3><p className="price"><b>49</b> lei/lună</p><p className="muted">Până la 50 de facturi pe lună.</p><ul><li>Toate treptele și canalele</li><li>Import e-Factura</li><li>Somații și extrase</li></ul><Link href="/intra" className="btn btn-block">Începe gratuit</Link></div>
             <div className="plan card plan-hot"><span className="tag tag-info plan-badge">Recomandat</span><h3 className="h3">Firmă</h3><p className="price"><b>99</b> lei/lună</p><p className="muted">Până la 300 de facturi pe lună.</p><ul><li>Tot din Mic</li><li>Export CSV pentru contabil</li><li>Backup oricând</li></ul><Link href="/intra" className="btn btn-primary btn-block">Începe gratuit</Link></div>
             <div className="plan card"><h3 className="h3">Mare</h3><p className="price"><b>149</b> lei/lună</p><p className="muted">Facturi nelimitate.</p><ul><li>Tot din Firmă</li><li>Mai multe firme într-un cont</li><li>Panou cu toate firmele</li></ul><Link href="/intra" className="btn btn-block">Începe gratuit</Link></div>
@@ -153,7 +157,7 @@ export default function Home() {
         </section>
 
         <section className="wrap" aria-labelledby="close-t">
-          <div className="cta-band" data-reveal>
+          <div className="cta-band">
             <h2 id="close-t" className="h2">Încearcă Incasio pe facturile tale.</h2>
             <p>Pornești în două minute. Fără card, fără contract.</p>
             <div className="cta-actions">
@@ -165,10 +169,10 @@ export default function Home() {
       </main>
 
       <footer className="wrap footer">
-        <span className="wordmark small-mark"><span className="mark" aria-hidden="true" />incasio</span>
+        <Logo className="small-mark" />
         <span>© 2026 Incasio. Făcut în România.</span>
       </footer>
-      <Reveal />
+      <LandingMotion />
     </>
   );
 }

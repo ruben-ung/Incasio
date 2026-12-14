@@ -8,6 +8,7 @@ import { Icon } from "@/components/icon";
 import { startCloud, startDemo, startLocal, update, useMode } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import { useQuery } from "@/lib/use";
+import { Logo } from "@/components/logo";
 
 export default function Intra() {
   const router = useRouter();
@@ -56,7 +57,7 @@ export default function Intra() {
     <>
       <header className="topbar">
         <div className="wrap topbar-in">
-          <Link href="/" className="wordmark" aria-label="Incasio, acasă"><span className="mark" aria-hidden="true" />incasio</Link>
+          <Link href="/" aria-label="Incasio, acasă" className="logo-link"><Logo /></Link>
           <Link href="/" className="btn btn-quiet btn-sm"><Icon name="inapoi" size={18} /> Înapoi</Link>
         </div>
       </header>

@@ -41,14 +41,14 @@ export default function Tiparire() {
             {(c?.address || c?.city) && <p>{[c?.address, c?.city].filter(Boolean).join(", ")}</p>}
           </div>
         </div>
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>#</th><th>Denumire</th><th>UM</th><th className="n">Cant.</th><th className="n">Preț</th><th className="n">Valoare</th><th className="n">TVA</th></tr></thead>
           <tbody>
             {inv.lines.map((l, i) => (
               <tr key={i}><td>{i + 1}</td><td>{l.desc}</td><td>{l.unit}</td><td className="n">{num(l.qty)}</td><td className="n">{num(l.price)}</td><td className="n">{num(lineNet(l))}</td><td className="n">{num(lineVat(l))} ({l.vat}%)</td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         <div className="sum">
           <span>Total fără TVA: {money(t.net)}</span>
           <span>TVA: {money(t.vat)}</span>

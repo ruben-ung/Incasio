@@ -83,7 +83,7 @@ export default function Panou() {
                 <Link href="/app/remindere" className="row">
                   <span className="row-title">{d.client.name}</span>
                   <span className="amount">{money(totals(d.invoice).balance)}</span>
-                  <span className="row-meta">{channelLabel[d.step.channel]} · {d.lateDays > 0 ? `restantă de ${plural(d.lateDays, "zi", "zile")}` : `scadentă pe ${dateRo(d.invoice.dueDate)}`}</span>
+                  <span className="row-meta">{channelLabel[d.step.channel]} · {d.lateDays > 0 ? `${plural(d.lateDays, "zi", "zile")} întârziere` : `scadentă ${dateRo(d.invoice.dueDate)}`}</span>
                   <Punches firm={firm} inv={d.invoice} logs={logs} />
                 </Link>
               </li>
@@ -112,7 +112,7 @@ export default function Panou() {
                 <Link href={`/app/facturi/${i.id}`} className="row">
                   <span className="row-title">{clientById.get(i.clientId)?.name ?? "Client șters"}</span>
                   <span className="amount">{money(totals(i).balance)}</span>
-                  <span className="row-meta">{i.series}-{i.number} · {plural(daysOverdue(i, today), "zi", "zile")} întârziere</span>
+                  <span className="row-meta">{i.series}-{i.number} · {plural(daysOverdue(i, today), "zi", "zile")}</span>
                   <Punches firm={firm} inv={i} logs={logs} />
                 </Link>
               </li>

@@ -13,8 +13,8 @@ export function StepsTimeline({ steps, className = "" }: { steps: TimelineStep[]
         <li key={i} className={`tl-step tl-${s.state}`}>
           <span className="tl-dot" aria-hidden="true">{s.state === "sent" && <Icon name="check" size={14} />}</span>
           <span className="tl-body">
-            <span className="tl-label"><Icon name={channelIcon[s.channel]} size={18} /> {s.label} <span className="tl-when">({s.when})</span></span>
-            <span className="tl-state">{s.note ?? (s.state === "sent" ? "Trimis" : s.state === "next" ? "Urmează" : "Dacă nu se plătește")}</span>
+            <span className="tl-label"><Icon name={channelIcon[s.channel]} size={18} /><span>{s.label} <span className="tl-when">· {s.when}</span></span></span>
+            <span className="tl-state">{s.state === "sent" && <Icon name="check" size={14} />}{s.note ?? (s.state === "sent" ? "Trimis" : s.state === "next" ? "Urmează" : "În așteptare")}</span>
           </span>
         </li>
       ))}

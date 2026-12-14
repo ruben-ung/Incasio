@@ -1,10 +1,10 @@
-Scope: landing page `app/page.tsx`. Mode: Persuade. Audience: owners of small Romanian firms and their accountants, mostly on phones. Action: start free (demo opens instantly, no card). Proof: the product demonstrated on its own ticket; no invented customers or numbers; EOS ~29% late-paid B2B invoices may be cited with source.
-Direction chosen by Claude after the user delegated ("lucrează la platformă", 2026-12-14); decision comps not generated (HF ZeroGPU quota exhausted), HTML sketch `.impeccable/mocks/decision/assigned.html` is the reference.
+Scope: landing page `app/page.tsx`. Mode: Persuade. Audience: owners of small Romanian firms and their accountants, mostly on phones. Action: start free (demo opens instantly, no card). Proof: the product shown working (an overdue invoice with its reminder steps); no invented customers or numbers; EOS ~29% late-paid B2B invoices may be cited with source.
+Direction: user chose the CATEGORY STANDARD (canon) on 2026-12-14 and approved Gemini comp `.impeccable/mocks/decision/canon-gemini-2.jpeg` (product leads). Reference craft: Stripe, Linear, Chaser, SmartBill/Oblio. The earlier ticket direction is retired.
 
 ## Direction contract
-THESIS: An invoice is a ticket that gets punched by each reminder and validated by payment; refuses the headline + dashboard-screenshot split hero.
-OWN-WORLD: Pale green-grey ticket stock, near-black condensed Archivo print, one magenta franking ink, guilloche lines, real punched holes with inner shadow, perforated tear edges, serial numbers, 1px ink rules.
-STORY: The owner sees their own overdue invoice as a ticket, watches reminders punch it step by step without them calling anyone, sees it validated when paid, and starts free.
-FIRST VIEWPORT: One ticket fills the phone screen: serial line on top, headline "Facturile tale, plătite la timp." at 56–64px condensed, a 1–5 punch column at the right edge, amount + client + reminder state row, and the primary action printed as the dashed validation box at the ticket's foot; wordmark and "Intră" in a thin top bar.
-FORM: Biletul compostat, grounded list position 6 of 7; seed:3b7aa096bd9c16ae. Signature interaction: scroll punches holes 1→5, then magenta ÎNCASAT overprint and the stub tears off.
+THESIS: Show the product doing the job before saying anything: one overdue invoice with its five reminder steps leads the page; refuses vague hero copy over an abstract illustration.
+OWN-WORLD: White ground, near-black ink, one solid blue #2453FF (no gradients), Geist sans, soft-shadow cards with 14px radius, 1px #E5E7EB borders, green/amber/red status pills, blue check-dot timeline.
+STORY: The visitor sees an invoice being chased step by step (email, SMS, WhatsApp, somație) and stopping when paid, believes it saves them the awkward calls, and starts free.
+FIRST VIEWPORT: Mobile: slim top bar (wordmark, Intră); invoice card (Factură restantă, AN-0241 · 12.480 lei, amber "Depășită de 14 zile", 5-step timeline with 3 checked, note "se opresc automat"); then headline "Facturile tale, plătite la timp.", one sentence, full-width blue "Pornește gratuit". Desktop: copy left, card right.
+FORM: Category standard (canon), user-chosen; seed:3b7aa096bd9c16ae. Signature motion: timeline steps tick in sequence on load, the next step's ring pulses twice.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

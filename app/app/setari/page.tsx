@@ -68,7 +68,7 @@ export default function Setari() {
           <div className="stack">
             <div className="field">
               <span>CUI</span>
-              <div style={{ display: "flex", gap: 8 }}>
+              <div className="cui-row">
                 <input className="input" inputMode="numeric" value={f.cui} onChange={(e) => set("cui", e.target.value)} aria-label="CUI" />
                 <button type="button" className="btn" onClick={fromAnaf} disabled={busy}>{busy ? "Caut…" : "Completează de la ANAF"}</button>
               </div>
@@ -104,7 +104,7 @@ export default function Setari() {
         <div className="form-actions"><button className="btn btn-primary">Salvează</button></div>
       </form>
 
-      <section className="panel" aria-labelledby="dt-t" style={{ marginTop: 32 }}>
+      <section className="panel" aria-labelledby="dt-t" style={{ marginTop: 16 }}>
         <h2 id="dt-t">Datele tale</h2>
         <p className="muted" style={{ marginBottom: 16 }}>
           {mode === "cloud" ? "Datele se salvează în contul tău." : mode === "demo" ? "Ești în demo: datele sunt fictive și stau doar în acest browser." : "Datele stau doar în acest browser. Fă un backup din când în când."}
