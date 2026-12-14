@@ -110,10 +110,23 @@ export default function Home() {
             <p>Panoul de contabil e gratuit. Vezi la care dintre clienții tăi s-au blocat banii și îi ajuți să-i recupereze. Pentru fiecare firmă adusă primești un comision din abonament.</p>
             <div><Link href="/intra?rol=contabil" className="btn">Deschide panoul de contabil <Icon name="sageata" /></Link></div>
           </div>
-          <ul className="rows acct-rows" data-reveal aria-label="Exemplu de panou de contabil, date fictive">
-            <li className="row"><span className="row-title">Atelier Nord SRL</span><span className="amount">48.903 lei</span><span className="row-meta">7 facturi restante · cea mai veche de 90 de zile</span><span className="tag tag-late">Somație</span></li>
-            <li className="row"><span className="row-title">Verde Logistic SRL</span><span className="amount">14.701 lei</span><span className="row-meta">2 facturi restante</span><span className="tag">În trepte</span></li>
-            <li className="row"><span className="row-title">Brutăria Someș SRL</span><span className="amount">0 lei</span><span className="row-meta">Toate plătite</span><span className="tag tag-paid">La zi</span></li>
+          <ul className="fan" data-reveal aria-label="Exemplu de panou de contabil, date fictive">
+            {[
+              { n: "Atelier Nord SRL", a: "43.481 lei", m: "7 facturi restante · cea mai veche de 90 de zile", p: 5, t: "Somație" },
+              { n: "Verde Logistic SRL", a: "14.701 lei", m: "2 facturi restante", p: 2, t: "În trepte" },
+              { n: "Brutăria Someș SRL", a: "0 lei", m: "Toate plătite", p: 0, t: "La zi" },
+            ].map((x, i) => (
+              <li key={x.n} className="fan-ticket" style={{ "--i": i } as React.CSSProperties}>
+                <TicketStock className="ticket-stock" id={`fan${i}`} bandY={0.3 + i * 0.1} />
+                <span className="fan-serial">BILET · {x.n.toUpperCase()}</span>
+                <span className="fan-amount">{x.a}</span>
+                <span className="fan-meta">{x.m}</span>
+                <span className="fan-foot">
+                  <span className="punches" aria-hidden="true">{[0, 1, 2, 3, 4].map((k) => <i key={k} className={k < x.p ? "on" : ""} />)}</span>
+                  <span className={x.p === 0 ? "tag tag-paid" : x.p > 3 ? "tag tag-late" : "tag"}>{x.t}</span>
+                </span>
+              </li>
+            ))}
           </ul>
         </section>
 

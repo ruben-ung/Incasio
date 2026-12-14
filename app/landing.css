@@ -95,6 +95,7 @@
   .punch-legend { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: grid; max-width: 210px; font-size: 16px; line-height: 1.25; color: var(--ink-2); }
   .punch-legend b { color: var(--ink); font-weight: 700; }
   .stub { padding: 0 36px; }
+  .overprint { width: min(30%, 360px); left: 59%; top: 33%; }
 }
 @media (max-height: 700px) and (max-width: 899px) {
   .hero-lede { display: none; }
@@ -168,4 +169,23 @@
 @media (prefers-reduced-motion: no-preference) {
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
   .reveal.in { opacity: 1; transform: none; }
+}
+
+/* Accountant: a fanned stack of tickets, one per firm */
+.fan { list-style: none; padding: 0; position: relative; display: grid; gap: 14px; }
+.fan-ticket { position: relative; isolation: isolate; overflow: hidden; border-radius: 6px; padding: 16px 18px; display: grid; gap: 6px;
+  box-shadow: 0 1px 0 rgba(18,20,17,.08), 0 18px 34px -22px rgba(18,20,17,.45);
+  transition: transform 700ms var(--ease-out), opacity 700ms var(--ease-out); transition-delay: calc(var(--i) * 90ms); }
+.fan-serial { font-weight: 700; font-stretch: 70%; letter-spacing: 0.06em; font-size: 16px; border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+.fan-amount { font-weight: 900; font-stretch: 70%; font-size: clamp(40px, 9vw, 64px); line-height: 0.9; margin-top: 6px; }
+.fan-meta { color: var(--ink-2); }
+.fan-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.fan .punches { display: inline-flex; gap: 5px; }
+.fan .punches i { width: 16px; height: 16px; border: 1px dashed var(--ink-3); border-radius: 50%; }
+.fan .punches i.on { border-style: solid; background: var(--ground); box-shadow: inset 1px 2px 2px rgba(0,0,0,.3); }
+.fan-ticket { --rot: calc((var(--i) - 1) * -1.1deg); transform: rotate(var(--rot)); }
+.fan-ticket + .fan-ticket { margin-top: -6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fan.reveal .fan-ticket { opacity: 0; transform: translateY(48px) rotate(0deg); }
+  .fan.reveal.in .fan-ticket { opacity: 1; transform: rotate(var(--rot)); }
 }
